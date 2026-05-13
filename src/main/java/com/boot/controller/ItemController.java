@@ -21,7 +21,10 @@ import lombok.extern.slf4j.Slf4j;
 public class ItemController {
 	
 	@Autowired
-	private ItemService service;
+	private ItemService itemWriteService;
+	
+	@Autowired
+	private ItemService itemContentService;
 	
 	@RequestMapping("/item_write")
 	public void item_write() {
@@ -32,19 +35,18 @@ public class ItemController {
 	public String write(@RequestParam HashMap<String, String> param, Model model) {
 		log.info("@# write_result()");
 		
-		service.write(param);
+		itemWriteService.write(param);
 		
-		return "write_result"; // 결과 화면 JSP
+		return "write_result";
 	}
 	
 	@RequestMapping("/content_view")
 	public String content_view(HttpServletRequest request, Model model) {
-	    log.info("@# content_view()");
-        
-	    
-	    List<ItemDTO> content_view = service.list();
-	    model.addAttribute("list", content_view);
-	    
-	    return "content_view"; 
+		log.info("@# content_view()");
+		
+		List<ItemDTO> content_view = itemContentService.list();
+		model.addAttribute("list", content_view);
+		
+		return "content_view"; 
 	}
 }

@@ -14,24 +14,19 @@ import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
-public class ItemServiceImpl implements ItemService{
+public class ItemWriteService implements ItemService {
 	@Autowired
-    private SqlSession sqlSession;
-	
+	private SqlSession sqlSession;
+
 	@Override
 	public int write(HashMap<String, String> param) {
 		ItemDAO dao = sqlSession.getMapper(ItemDAO.class);
 		dao.write(param);
-		
 		return 0;
 	}
 
 	@Override
 	public List<ItemDTO> list() {
-		ItemDAO dao = sqlSession.getMapper(ItemDAO.class);
-		List<ItemDTO> list = dao.list();
-		
-		return list;
+		throw new UnsupportedOperationException("ItemWriteService에서는 list 기능을 지원하지 않습니다.");
 	}
-
 }
